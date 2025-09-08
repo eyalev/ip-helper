@@ -1,5 +1,7 @@
-use clap::{Parser, Subcommand};
+use clap::{Parser, Subcommand, CommandFactory};
+use clap_complete::{generate, Shell};
 use local_ip_address::local_ip;
+use std::io;
 
 #[derive(Parser)]
 #[command(name = "ip-helper")]
@@ -13,6 +15,11 @@ struct Cli {
 enum Commands {
     #[command(about = "Show your local IP address")]
     LocalIp,
+    #[command(about = "Generate shell completions")]
+    GenerateCompletions {
+        #[arg(value_enum)]
+        shell: Shell,
+    },
 }
 
 fn main() {
@@ -27,6 +34,10 @@ fn main() {
                     std::process::exit(1);
                 }
             }
+        }
+        Commands::GenerateCompletions { shell } => {
+            let mut cmd = Cli::command();
+            generate(*shell, &mut cmd, "ip-helper", &mut io::stdout());
         }
     }
 }

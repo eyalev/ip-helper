@@ -22,6 +22,21 @@ Get your local IP address:
 ip-helper local-ip
 ```
 
+### Shell Completions
+
+Generate shell completions for tab completion:
+
+```bash
+# For bash
+ip-helper generate-completions bash > ~/.local/share/bash-completion/completions/ip-helper
+
+# For zsh  
+ip-helper generate-completions zsh > ~/.zfunc/_ip-helper
+
+# For fish
+ip-helper generate-completions fish > ~/.config/fish/completions/ip-helper.fish
+```
+
 ## Building from source
 
 ```bash
