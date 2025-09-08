@@ -24,7 +24,16 @@ ip-helper local-ip
 
 ### Shell Completions
 
-Generate shell completions for tab completion:
+Install shell completions for tab completion (recommended):
+
+```bash
+# Interactive installation with directory creation prompts
+ip-helper install-completions bash
+ip-helper install-completions zsh
+ip-helper install-completions fish
+```
+
+Or generate completions manually:
 
 ```bash
 # For bash
